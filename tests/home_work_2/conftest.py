@@ -16,7 +16,7 @@ def driver():
     # Для видео в jenkins
     selenoid_capabilities = {
         "browserName": "chrome",
-        "browserVersion": "latest",
+        #"browserVersion": "latest",
         # падает если указать с версиями selenium.common.exceptions.InvalidArgumentException: Message: Requested environment is not available
         "selenoid:options": {
             "enableVNC": True,
