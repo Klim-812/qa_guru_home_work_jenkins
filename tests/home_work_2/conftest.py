@@ -1,6 +1,7 @@
 import pytest
 from selenium import webdriver
 from pages.text_box_page import TextBoxForm
+from utils import attach
 
 
 @pytest.fixture(scope="function")
@@ -20,6 +21,8 @@ def driver():
     )
     yield drv
     drv.quit()
+
+    attach.add_screenshot(driver)
 
 
 @pytest.fixture(scope="function")
