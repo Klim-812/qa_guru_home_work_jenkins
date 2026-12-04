@@ -16,7 +16,8 @@ def driver():
     # Для видео в jenkins
     selenoid_capabilities = {
         "browserName": "chrome",
-        "browserVersion": "128.0",
+        "browserVersion": "latest",
+        # падает если указать с версиями selenium.common.exceptions.InvalidArgumentException: Message: Requested environment is not available
         "selenoid:options": {
             "enableVNC": True,
             "enableVideo": True
@@ -24,7 +25,7 @@ def driver():
     }
     options.capabilities.update(selenoid_capabilities)
 
-    #drv = webdriver.Chrome(options=options)
+    # drv = webdriver.Chrome(options=options)
     # тут у нас запуск в селеноиде
     drv = webdriver.Remote(
         command_executor="https://user1:1234@selenoid.qa.guru/wd/hub",
