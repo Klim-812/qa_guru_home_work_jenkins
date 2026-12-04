@@ -23,6 +23,8 @@ def driver():
 
     # attach до закрытия окна
     attach.add_screenshot(drv)
+    attach.add_page_source(drv)
+    attach.add_console_logs(drv)
 
     drv.quit()
 
