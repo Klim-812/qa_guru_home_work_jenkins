@@ -13,6 +13,7 @@ def driver():
     options.add_argument("--window-size=1920,1080")
 
     #drv = webdriver.Chrome(options=options)
+    # тут у нас запуск в селеноиде
     drv = webdriver.Remote(
         command_executor="https://user1:1234@selenoid.qa.guru/wd/hub",
         options=options
