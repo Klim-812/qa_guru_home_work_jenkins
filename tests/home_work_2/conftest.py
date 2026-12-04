@@ -1,6 +1,6 @@
 import pytest
 from selenium import webdriver
-from TextBoxForm import TextBoxForm
+from pages.text_box_page import TextBoxForm
 
 
 @pytest.fixture(scope="function")
