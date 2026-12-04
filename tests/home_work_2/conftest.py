@@ -13,6 +13,17 @@ def driver():
     # Окно в fhd, потому что падает на маленьком экране из-за того что кнопку не видит
     options.add_argument("--window-size=1920,1080")
 
+    # Для видео в jenkins
+    selenoid_capabilities = {
+        "browserName": "chrome",
+        "browserVersion": "151.0",
+        "selenoid:options": {
+            "enableVNC": True,
+            "enableVideo": True
+        }
+    }
+    options.capabilities.update(selenoid_capabilities)
+
     #drv = webdriver.Chrome(options=options)
     # тут у нас запуск в селеноиде
     drv = webdriver.Remote(
@@ -25,6 +36,7 @@ def driver():
     attach.add_screenshot(drv)
     attach.add_page_source(drv)
     attach.add_console_logs(drv)
+    attach.add_video(drv)
 
     drv.quit()
 
