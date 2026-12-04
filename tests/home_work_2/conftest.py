@@ -16,7 +16,7 @@ def driver():
     # Для видео в jenkins
     selenoid_capabilities = {
         "browserName": "chrome",
-        "browserVersion": "151.0",
+        "browserVersion": "128.0",
         "selenoid:options": {
             "enableVNC": True,
             "enableVideo": True
