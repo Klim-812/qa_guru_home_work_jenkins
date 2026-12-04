@@ -1,5 +1,5 @@
 # cd tests/home_work_2
-# pytest TestTextBoxForm.py -v
+# pytest test_text_box_form.py -v
 # pytest -m smoke -s
 # pytest -m regression -s
 # allure serve allure-results сделать отчет в аллюр
