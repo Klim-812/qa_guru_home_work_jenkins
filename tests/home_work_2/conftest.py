@@ -20,9 +20,11 @@ def driver():
         options=options
     )
     yield drv
-    drv.quit()
 
-    attach.add_screenshot(driver)
+    # attach до закрытия окна
+    attach.add_screenshot(drv)
+
+    drv.quit()
 
 
 @pytest.fixture(scope="function")
